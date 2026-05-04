@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mentoria de Vendas</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="{{ url_for('home') }}">Início</a>
+    <a href="{{ url_for('sobre') }}">Sobre</a>
+    <a href="{{ url_for('cursos') }}">Cursos</a>
+    <a href="{{ url_for('contato') }}">Contato</a>
+    <a href="{{ url_for('registro') }}">Registro</a>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <h1 class="reveal">
+        Transforme atendimentos simples em vendas de alto valor
+    </h1>
+
+    <p class="reveal">
+        <strong>Método baseado em vendas reais.</strong>
+    </p>
+
+    <a href="{{ url_for('cursos') }}" class="cta animar-botao">
+    Quero aumentar minhas vendas
+</a>
+
+    <!-- RESULTADO -->
+    <div class="reveal">
+        <h2>Resultado real</h2>
+
+        <p>
+            Venda de R$300 transformada em <strong>R$5.800</strong> com uma única família.
+        </p>
+    </div>
+
+    <!-- BENEFÍCIOS -->
+    <div class="reveal">
+        <h2>O que você vai aprender</h2>
+
+        <ul>
+            <li>Aumentar o valor de cada venda</li>
+            <li>Ganhar confiança do cliente rápido</li>
+            <li>Vender mais de um produto no mesmo atendimento</li>
+            <li>Transformar clientes comuns em vendas maiores</li>
+        </ul>
+    </div>
+
+    <p class="reveal">
+        <strong>Vagas limitadas para acompanhamento.</strong>
+    </p>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>Moisés (Zito)</h3>
+            <p>Mentoria de Vendas</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Menu</h4>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('sobre') }}">Sobre</a>
+            <a href="{{ url_for('cursos') }}">Cursos</a>
+            <a href="{{ url_for('contato') }}">Contato</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Suporte</h4>
+            <a href="https://wa.me/5515991009103" target="_blank">WhatsApp</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Redes</h4>
+            <a href="#">Instagram</a>
+        </div>
+
+    </div>
+
+    <p class="footer-copy">© 2026 Moisés (Zito)</p>
+
+</footer>
+
+<!-- SCRIPT ANIMAÇÃO -->
+<script>
+function reveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    elements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+/* 🔥 RODA QUANDO CARREGA */
+window.addEventListener('load', reveal);
+
+/* 🔥 RODA NO SCROLL */
+window.addEventListener('scroll', reveal);
+</script>
+
+</body>
+</html>

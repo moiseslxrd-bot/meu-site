@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cursos - Mentoria de Vendas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="{{ url_for('home') }}">Início</a>
+    <a href="{{ url_for('sobre') }}">Sobre</a>
+    <a href="{{ url_for('cursos') }}">Cursos</a>
+    <a href="{{ url_for('contato') }}">Contato</a>
+    <a href="{{ url_for('registro') }}">Registro</a>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <h1 class="reveal">Mentorias disponíveis</h1>
+
+    <p class="reveal">
+        Escolha a melhor forma de começar a melhorar suas vendas.
+    </p>
+
+    <!-- CARDS -->
+    <div class="cards">
+
+        <!-- MENTORIA PRINCIPAL -->
+        <div class="card destaque reveal">
+            <h2>Mentoria Individual</h2>
+
+            <p>
+                Mentoria prática para aumentar seu ticket médio e melhorar seu atendimento.
+            </p>
+
+            <ul>
+                <li>1 encontro individual</li>
+                <li>Análise do seu atendimento</li>
+                <li>Estratégias aplicáveis</li>
+                <li>Acompanhamento direto</li>
+            </ul>
+
+            <p class="preco">R$150</p>
+
+            <a href="https://wa.me/SEUNUMERO" target="_blank">
+                <button class="btn-mentoria">
+                    Quero aumentar minhas vendas
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- DIAGNÓSTICO -->
+    <div class="reveal" style="margin-top:40px;">
+
+        <h2>Diagnóstico de Vendas</h2>
+
+        <p>
+            Uma análise rápida para entender exatamente onde você pode melhorar antes da mentoria completa.
+        </p>
+
+        <ul>
+            <li>Análise do seu atendimento atual</li>
+            <li>Dicas práticas imediatas</li>
+            <li>Clareza total do que ajustar</li>
+        </ul>
+
+        <p class="preco">R$50</p>
+
+        <a href="https://wa.me/SEUNUMERO" target="_blank">
+            <button class="btn-mentoria">
+                Quero uma análise rápida
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>Moisés (Zito)</h3>
+            <p>Mentoria de Vendas</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('sobre') }}">Sobre</a>
+            <a href="{{ url_for('cursos') }}">Cursos</a>
+            <a href="{{ url_for('contato') }}">Contato</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <a href="https://wa.me/5515991009103" target="_blank">WhatsApp</a>
+            <a href="#">Instagram</a>
+        </div>
+
+    </div>
+
+    <p class="footer-copy">
+        © 2026 Moisés (Zito) - Todos os direitos reservados
+    </p>
+
+</footer>
+
+<!-- SCRIPT ANIMAÇÃO -->
+<script>
+function reveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    elements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', reveal);
+reveal();
+</script>
+
+</body>
+</html>

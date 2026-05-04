@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu">
+    <a href="{{ url_for('home') }}">Início</a>
+    <a href="{{ url_for('sobre') }}">Sobre</a>
+    <a href="{{ url_for('cursos') }}">Cursos</a>
+    <a href="{{ url_for('contato') }}">Contato</a>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <!-- 🔥 TABS -->
+    <div class="auth-tabs">
+        <a href="{{ url_for('registro') }}" class="active">Registrar</a>
+        <a href="#">Login</a>
+        <a href="#">Esqueci a senha</a>
+    </div>
+
+    <!-- TÍTULO -->
+    <h1 class="reveal">Criar conta</h1>
+
+    <!-- FORMULÁRIO -->
+    <form action="{{ url_for('cadastrar') }}" method="POST" class="form-contato reveal">
+
+        <input type="text" name="nome" placeholder="Seu nome" required>
+
+        <input type="email" name="email" placeholder="Seu email" required>
+
+        <input type="password" name="senha" placeholder="Senha" required>
+
+        <button class="btn-mentoria">
+            Criar conta
+        </button>
+
+    </form>
+
+    <!-- EXTRA -->
+    <div class="registro-extra">
+        Já tem conta? <a href="#">Entrar</a>
+    </div>
+
+</div>
+
+<!-- SCRIPT ANIMAÇÃO -->
+<script>
+function reveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    elements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal);
+</script>
+
+</body>
+</html>

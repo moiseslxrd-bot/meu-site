@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre - Mentoria de Vendas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="{{ url_for('home') }}">Início</a>
+    <a href="{{ url_for('sobre') }}">Sobre</a>
+    <a href="{{ url_for('cursos') }}">Cursos</a>
+    <a href="{{ url_for('contato') }}">Contato</a>
+    <a href="{{ url_for('registro') }}">Registro</a>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <!-- TOPO -->
+    <div class="reveal">
+        <h1>Sobre a mentoria</h1>
+
+        <p>
+            Método prático, direto e baseado em vendas reais.
+        </p>
+    </div>
+
+    <!-- EXPLICAÇÃO -->
+    <div class="reveal">
+        <h2>O que você vai aprender</h2>
+
+        <p>
+            Meu foco é te ajudar a vender mais sem depender de desconto,
+            usando estratégia e condução no atendimento.
+        </p>
+
+        <ul>
+            <li>Aumentar o ticket médio</li>
+            <li>Conduzir o cliente com mais segurança</li>
+            <li>Vender mais de um produto no mesmo atendimento</li>
+            <li>Gerar valor sem baixar preço</li>
+        </ul>
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <div class="reveal">
+
+        <h2>Como funciona</h2>
+
+        <p>
+            Um processo simples, direto e focado em resultado:
+        </p>
+
+        <ul>
+            <li><strong>01.</strong> Análise do seu atendimento atual</li>
+            <li><strong>02.</strong> Estratégia personalizada aplicada</li>
+            <li><strong>03.</strong> Aplicação prática no dia a dia</li>
+        </ul>
+
+    </div>
+
+    <!-- HISTÓRIA -->
+    <div class="story reveal">
+
+        <h2>Um exemplo real</h2>
+
+        <p>
+            Uma cliente entrou na loja buscando algo simples.
+        </p>
+
+        <p>
+            Durante o atendimento, fui conduzindo a conversa e entendendo melhor a real necessidade.
+        </p>
+
+        <p>
+            No final, além dela, o marido e a filha também compraram.
+        </p>
+
+        <p>
+            <strong>Resultado: R$5.800 em um único atendimento.</strong>
+        </p>
+
+        <p>
+            Sem pressão. Só condução.
+        </p>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="reveal" style="margin-top:30px;">
+        <a href="{{ url_for('cursos') }}" class="cta">
+            Ver como participar
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>Moisés (Zito)</h3>
+            <p>Mentoria de Vendas</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('sobre') }}">Sobre</a>
+            <a href="{{ url_for('cursos') }}">Cursos</a>
+            <a href="{{ url_for('contato') }}">Contato</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <a href="https://wa.me/5515991009103" target="_blank">WhatsApp</a>
+            <a href="#">Instagram</a>
+        </div>
+
+    </div>
+
+    <p class="footer-copy">
+        © 2026 Moisés (Zito) - Todos os direitos reservados
+    </p>
+
+</footer>
+
+<!-- SCRIPT ANIMAÇÃO -->
+<script>
+function reveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    elements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', reveal);
+reveal();
+</script>
+
+</body>
+</html>

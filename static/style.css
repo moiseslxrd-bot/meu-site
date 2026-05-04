@@ -1,0 +1,637 @@
+/* RESET + CORREÇÃO SCROLL LATERAL */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d0d0d;
+    overflow-x: hidden; /* 🔥 REMOVE SCROLL PRO LADO */
+}
+
+/* BODY */
+body {
+    background: linear-gradient(180deg, #0d0d0d, #1a1a1a);
+    color: #eaeaea;
+    font-family: 'Inter', sans-serif;
+    padding-top: 100px;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+}
+
+/* MENU */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(13, 13, 13, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 18px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    border-bottom: 1px solid #2a2a2a;
+    z-index: 1000;
+}
+
+.menu a {
+    color: #eaeaea;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: #1f6feb;
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* CONTAINER */
+.container {
+    background: linear-gradient(145deg, #161616, #1c1c1c);
+    padding: 50px;
+    border-radius: 16px;
+    max-width: 650px;
+    margin: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid #2a2a2a;
+    transition: 0.3s;
+    animation: fadeUp 0.8s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* TEXTOS */
+h1 {
+    font-size: 42px;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+p {
+    color: #bfbfbf;
+    line-height: 1.6;
+}
+
+/* CTA */
+.cta {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 18px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #1f6feb, #3b82f6);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(31, 111, 235, 0.5);
+
+    /* 🔥 IMPORTANTE */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+    transform: scale(1.07);
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #1c1c1c;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border-color: #1f6feb;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+/* PREÇO */
+.preco {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1f6feb;
+    margin: 15px 0;
+}
+
+/* DESTAQUE */
+.destaque {
+    border: 1px solid #1f6feb;
+    transform: scale(1.05);
+}
+
+/* BOTÃO */
+.btn-mentoria {
+    width: 100%;
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #1f6feb, #3b82f6);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(31, 111, 235, 0.4);
+}
+
+.btn-mentoria:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(31, 111, 235, 0.6);
+}
+
+/* FORM */
+.form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form-contato input,
+.form-contato textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    background: #1c1c1c;
+    color: #eaeaea;
+}
+
+/* STORY */
+.story {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #141414, #1c1c1c);
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.story::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #1f6feb, transparent);
+}
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    background: #0d0d0d;
+    margin-top: 60px;
+    padding: 30px 20px 15px;
+    border-top: 1px solid #2a2a2a;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.footer-section a {
+    color: #bfbfbf;
+    text-decoration: none;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.footer-section a:hover {
+    color: #1f6feb;
+}
+
+.footer-copy {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.6s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .menu {
+        gap: 20px;
+        font-size: 12px;
+    }
+}
+
+.btn-mentoria {
+    width: 100%;
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #1f6feb, #3b82f6);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(31, 111, 235, 0.4);
+
+    /* 🔥 animação inicial */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeButton 0.6s ease forwards;
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeButton {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🔥 REMOVE LINHA DOS LINKS (BOTÕES) */
+a {
+    text-decoration: none;
+}
+
+/* 🔥 EVITA LINHA DO MENU IR PARA BOTÕES */
+.menu a::after {
+    pointer-events: none;
+}
+
+/* 🔥 GARANTE QUE BOTÕES NÃO HERDEM EFEITO DE LINK */
+.btn-mentoria,
+.cta {
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* 🔥 REMOVE QUALQUER EFEITO DE LINHA NOS BOTÕES */
+.btn-mentoria::after,
+.cta::after {
+    display: none !important;
+}
+
+.cta {
+    animation: fadeUp 0.8s ease;
+}
+
+/* 🔥 ANIMAÇÃO FORÇADA DO BOTÃO INICIAL */
+.animar-botao {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: entradaBotao 0.8s ease forwards;
+    animation-delay: 0.3s;
+}
+
+@keyframes entradaBotao {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cta:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(31, 111, 235, 0.7);
+}
+
+/* 🔥 FUNDO MAIS PREMIUM */
+body {
+    background: radial-gradient(circle at top, #0a0a0a, #000000);
+}
+
+/* 🔥 CARD DE REGISTRO */
+.container {
+    max-width: 420px;
+    margin: 120px auto;
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* 🔥 TÍTULO */
+.container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* 🔥 INPUTS PREMIUM */
+.form-contato input {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(255,255,255,0.03);
+    color: #eaeaea;
+
+    transition: 0.3s;
+}
+
+/* 🔥 FOCUS */
+.form-contato input:focus {
+    outline: none;
+    border-color: #1f6feb;
+    box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.3);
+}
+
+/* 🔥 BOTÃO PREMIUM */
+.btn-mentoria {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+
+    background: linear-gradient(135deg, #1f6feb, #3b82f6);
+    color: white;
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(31, 111, 235, 0.4);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* 🔥 EFEITO LUZ */
+.btn-mentoria::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+    );
+
+    transition: 0.6s;
+}
+
+.btn-mentoria:hover::before {
+    left: 100%;
+}
+
+/* 🔥 HOVER */
+.btn-mentoria:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(31, 111, 235, 0.6);
+}
+
+/* 🔥 TEXTO ABAIXO (opcional) */
+.registro-extra {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.registro-extra a {
+    color: #3b82f6;
+}
+
+/* 🔥 ANIMAÇÃO */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   🔥 REGISTRO PREMIUM
+========================= */
+
+/* CONTAINER MAIS CENTRALIZADO */
+.container {
+    max-width: 420px;
+    margin: 120px auto;
+}
+
+/* 🔥 TABS (Registrar / Login / Esqueci) */
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs a {
+    text-decoration: none;
+    color: #888;
+    font-size: 14px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+/* LINHA ANIMADA */
+.auth-tabs a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: #1f6feb;
+    transition: 0.3s;
+}
+
+.auth-tabs a:hover {
+    color: #eaeaea;
+}
+
+.auth-tabs a:hover::after {
+    width: 100%;
+}
+
+/* ATIVO */
+.auth-tabs .active {
+    color: #eaeaea;
+}
+
+.auth-tabs .active::after {
+    width: 100%;
+}
+
+/* 🔥 INPUTS PREMIUM */
+.form-contato input {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+
+    background: #1c1c1c;
+    color: #eaeaea;
+
+    transition: 0.3s;
+}
+
+/* FOCUS */
+.form-contato input:focus {
+    outline: none;
+    border-color: #1f6feb;
+    box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.3);
+}
+
+/* 🔥 BOTÃO MELHORADO */
+.btn-mentoria {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #1f6feb, #3b82f6);
+    color: white;
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(31, 111, 235, 0.4);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* EFEITO DE LUZ */
+.btn-mentoria::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+    );
+
+    transition: 0.6s;
+}
+
+.btn-mentoria:hover::before {
+    left: 100%;
+}
+
+/* HOVER */
+.btn-mentoria:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(31, 111, 235, 0.6);
+}
+
+/* 🔥 TEXTO EXTRA */
+.registro-extra {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.registro-extra a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+.registro-extra a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Mentoria de Vendas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="{{ url_for('home') }}">Início</a>
+    <a href="{{ url_for('sobre') }}">Sobre</a>
+    <a href="{{ url_for('cursos') }}">Cursos</a>
+    <a href="{{ url_for('contato') }}">Contato</a>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <!-- TOPO -->
+    <div class="reveal">
+        <h1>Fale comigo diretamente</h1>
+
+        <p>
+            Se você quer melhorar suas vendas ou tirar dúvidas, me chama direto no WhatsApp.
+        </p>
+    </div>
+
+    <!-- BOTÃO WHATS -->
+    <div class="reveal" style="margin-top:20px;">
+        <a href="https://wa.me/SEUNUMERO" target="_blank" class="cta">
+            Falar no WhatsApp
+        </a>
+    </div>
+
+    <!-- BLOCO DE CONFIANÇA -->
+    <div class="story reveal">
+
+        <h2>Atendimento direto e sem enrolação</h2>
+
+        <p>
+            Eu mesmo respondo todas as mensagens e entendo sua situação antes de indicar qualquer solução.
+        </p>
+
+        <p>
+            Se fizer sentido, te explico exatamente como a mentoria pode te ajudar.
+        </p>
+
+        <p>
+            Sem pressão. Sem compromisso.
+        </p>
+
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="reveal" style="margin-top:40px;">
+
+        <h2>Ou se preferir</h2>
+
+        <p>
+            Você também pode me enviar uma mensagem pelo formulário:
+        </p>
+
+        <form class="form-contato" action="/enviar" method="POST">
+
+        <input type="text" name="nome" placeholder="Seu nome" required>
+
+            <input type="email" name="email" placeholder="Seu email" required>
+
+            <textarea name="mensagem" rows="4" placeholder="Sua mensagem" required></textarea>
+
+            <button type="submit" class="btn-mentoria">
+                Enviar mensagem
+            </button>
+            
+        </form>
+
+        
+
+        
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>Moisés (Zito)</h3>
+            <p>Mentoria de Vendas</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('sobre') }}">Sobre</a>
+            <a href="{{ url_for('cursos') }}">Cursos</a>
+            <a href="{{ url_for('contato') }}">Contato</a>
+            <a href="{{ url_for('registro') }}">Registro</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <a href="https://wa.me/5515991009103" target="_blank">WhatsApp</a>
+            <a href="#">Instagram</a>
+        </div>
+
+    </div>
+
+    <p class="footer-copy">
+        © 2026 Moisés (Zito) - Todos os direitos reservados
+    </p>
+
+</footer>
+
+<!-- SCRIPT ANIMAÇÃO -->
+<script>
+function reveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    elements.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', reveal);
+reveal();
+</script>
+
+</body>
+</html>
